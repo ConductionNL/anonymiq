@@ -1,5 +1,7 @@
 # Anonymiq: Modulaire PII-detectie voor Nederlandse tekst
 
+Mirror: https://codeberg.org/Conduction/anonymiq (read-only; work and issues on GitHub)
+
 Anonymiq is een modulaire API-service voor het detecteren en anonimiseren van privacygevoelige informatie (PII) in Nederlandse tekst. De service is gebaseerd op [Microsoft Presidio](https://github.com/microsoft/presidio) en biedt ondersteuning voor verschillende NLP-modellen (zoals spaCy of HuggingFace transformers) zonder dat de API of logica hoeft te worden aangepast.
 
 ## Installatie & Gebruik
