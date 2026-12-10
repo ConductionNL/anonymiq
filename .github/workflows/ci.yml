@@ -45,11 +45,11 @@ jobs:
       - name: Ruff format
         run: uvx "ruff@${RUFF_VERSION}" format --check --diff .
 
-      # Locked versions, minus torch, its CUDA wheels and the spaCy model: the
+      # Locked versions, minus torch (with torchvision and timm), its CUDA wheels and the spaCy model: the
       # unit tests run the app in process and load neither.
       - name: Install dependencies
         run: |
-          SKIP=$(grep -oE '^name = "(torch|triton|nvidia-[a-z0-9-]+|nl-core-news-lg)"' uv.lock \
+          SKIP=$(grep -oE '^name = "(torch|torchvision|timm|triton|nvidia-[a-z0-9-]+|nl-core-news-lg)"' uv.lock \
             | sed -E 's/name = "(.*)"/--no-install-package \1/')
           # shellcheck disable=SC2086 # one flag per word
           uv sync --frozen $SKIP

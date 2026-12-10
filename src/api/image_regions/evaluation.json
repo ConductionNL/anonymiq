@@ -1,0 +1,28 @@
+{
+  "classes": {
+    "FACE": {
+      "falsePositives": 0,
+      "labelled": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "truePositives": 0
+    },
+    "LICENSE_PLATE": {
+      "falsePositives": 1,
+      "labelled": 5,
+      "precision": 0.5,
+      "recall": 0.2,
+      "truePositives": 1
+    },
+    "SIGNATURE": {
+      "falsePositives": 0,
+      "labelled": 21,
+      "precision": 1.0,
+      "recall": 1.0,
+      "truePositives": 21
+    }
+  },
+  "corpusVersion": "2",
+  "iou": 0.5,
+  "measuredAt": "2026-12-10T19:36:46Z"
+}

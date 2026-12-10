@@ -52,7 +52,7 @@ def test_iou_of_equal_and_disjoint_boxes() -> None:
 
 def test_a_perfect_model_has_recall_and_precision_one() -> None:
     result = evaluate(_Oracle(), ROOT / "corpus", LABELS)
-    assert result["labelled"] == 6
+    assert result["labelled"] == 21
     assert (result["recall"], result["precision"]) == (1.0, 1.0)
 
 
@@ -83,6 +83,14 @@ def test_every_offered_class_meets_the_recall_floor() -> None:
     for entity_type, entry in evaluation.get("classes", {}).items():
         if registry.meets_floor(evaluation, entity_type, floor):
             assert entry["recall"] >= floor
+            assert entry["labelled"] >= 5, f"{entity_type}: too few labels to offer"
+
+
+def test_the_shipped_evaluation_was_measured_on_this_corpus() -> None:
+    """A changed corpus needs a new measurement before any class is offered."""
+    evaluation = registry.read_evaluation()
+    if evaluation:
+        assert evaluation["corpusVersion"] == LABELS["corpusVersion"]
 
 
 def test_the_written_document_reads_back(tmp_path: Path) -> None:

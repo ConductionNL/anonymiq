@@ -1,5 +1,5 @@
 {
-  "corpusVersion": "1",
+  "corpusVersion": "2",
   "images": {
     "signed-letter-p2.png": {
       "size": [
@@ -11,10 +11,10 @@
           "entityType": "SIGNATURE",
           "page": 2,
           "box": {
-            "x": 0.31059,
-            "y": 0.75545,
-            "w": 0.36,
-            "h": 0.09545
+            "x": 0.40235,
+            "y": 0.70182,
+            "w": 0.31176,
+            "h": 0.09182
           }
         }
       ]
@@ -29,10 +29,10 @@
           "entityType": "SIGNATURE",
           "page": 1,
           "box": {
-            "x": 0.34824,
-            "y": 0.65364,
-            "w": 0.31882,
-            "h": 0.08727
+            "x": 0.49529,
+            "y": 0.68,
+            "w": 0.25176,
+            "h": 0.09182
           }
         }
       ]
@@ -47,10 +47,10 @@
           "entityType": "SIGNATURE",
           "page": 1,
           "box": {
-            "x": 0.21059,
-            "y": 0.75455,
-            "w": 0.32235,
-            "h": 0.09818
+            "x": 0.24353,
+            "y": 0.76,
+            "w": 0.22235,
+            "h": 0.09182
           }
         }
       ]
@@ -65,10 +65,10 @@
           "entityType": "SIGNATURE",
           "page": 1,
           "box": {
-            "x": 0.11882,
-            "y": 0.74818,
-            "w": 0.28,
-            "h": 0.07091
+            "x": 0.26471,
+            "y": 0.67364,
+            "w": 0.32,
+            "h": 0.08636
           }
         }
       ]
@@ -83,10 +83,10 @@
           "entityType": "SIGNATURE",
           "page": 1,
           "box": {
-            "x": 0.30471,
-            "y": 0.78091,
-            "w": 0.34,
-            "h": 0.07455
+            "x": 0.30235,
+            "y": 0.65273,
+            "w": 0.26235,
+            "h": 0.07273
           }
         }
       ]
@@ -101,10 +101,280 @@
           "entityType": "SIGNATURE",
           "page": 1,
           "box": {
-            "x": 0.32118,
-            "y": 0.77364,
-            "w": 0.30118,
-            "h": 0.09364
+            "x": 0.46941,
+            "y": 0.74273,
+            "w": 0.24706,
+            "h": 0.08545
+          }
+        }
+      ]
+    },
+    "signed-letter-06.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.15529,
+            "y": 0.66364,
+            "w": 0.31882,
+            "h": 0.08818
+          }
+        }
+      ]
+    },
+    "signed-letter-07.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.27412,
+            "y": 0.64273,
+            "w": 0.28706,
+            "h": 0.07727
+          }
+        }
+      ]
+    },
+    "signed-letter-08.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.34,
+            "y": 0.67182,
+            "w": 0.28118,
+            "h": 0.08
+          }
+        }
+      ]
+    },
+    "signed-letter-09.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.20588,
+            "y": 0.64273,
+            "w": 0.32471,
+            "h": 0.07636
+          }
+        }
+      ]
+    },
+    "signed-letter-10.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.34235,
+            "y": 0.73727,
+            "w": 0.23176,
+            "h": 0.07
+          }
+        }
+      ]
+    },
+    "signed-letter-11.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.30118,
+            "y": 0.68182,
+            "w": 0.31529,
+            "h": 0.08182
+          }
+        }
+      ]
+    },
+    "signed-letter-12.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.24824,
+            "y": 0.74545,
+            "w": 0.29529,
+            "h": 0.08273
+          }
+        }
+      ]
+    },
+    "signed-letter-13.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.21059,
+            "y": 0.66818,
+            "w": 0.31176,
+            "h": 0.08636
+          }
+        }
+      ]
+    },
+    "signed-letter-14.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.30235,
+            "y": 0.67273,
+            "w": 0.27176,
+            "h": 0.07545
+          }
+        }
+      ]
+    },
+    "signed-letter-15.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.45647,
+            "y": 0.67909,
+            "w": 0.25059,
+            "h": 0.08364
+          }
+        }
+      ]
+    },
+    "signed-letter-16.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.42235,
+            "y": 0.67727,
+            "w": 0.24235,
+            "h": 0.08091
+          }
+        }
+      ]
+    },
+    "signed-letter-17.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.45059,
+            "y": 0.64545,
+            "w": 0.29882,
+            "h": 0.08273
+          }
+        }
+      ]
+    },
+    "signed-letter-18.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.24353,
+            "y": 0.71364,
+            "w": 0.22706,
+            "h": 0.08
+          }
+        }
+      ]
+    },
+    "signed-letter-19.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.20706,
+            "y": 0.63091,
+            "w": 0.22118,
+            "h": 0.09273
+          }
+        }
+      ]
+    },
+    "signed-letter-20.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.31059,
+            "y": 0.69364,
+            "w": 0.30471,
+            "h": 0.08364
           }
         }
       ]
