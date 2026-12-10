@@ -132,6 +132,16 @@ class AnalyzeTextResponse(BaseModel):
     nlp_engine_used: Optional[str] = None
 
 
+class EntityTypesResponse(BaseModel):
+    """Response DTO for GET /api/v1/entity-types."""
+
+    nlp_engine: str
+    language: str
+    entity_types: list[str]
+    requestable_entity_types: list[str]
+    pattern_entity_types: list[str]
+
+
 class AnonymizeTextRequest(_TextRequest):
     """Request DTO for POST /api/v1/anonymize endpoint."""
 

@@ -3,15 +3,17 @@ import time
 from dataclasses import dataclass
 from typing import Optional, Protocol, Union
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from src.api.analysis.analyzer import analysis_settings, text_analyzer
 from src.api.auth import get_user
+from src.api.config import settings
 from src.api.dtos import (
     AnalyzeTextRequest,
     AnalyzeTextResponse,
     AnonymizeTextRequest,
     AnonymizeTextResponse,
+    EntityTypesResponse,
     PIIEntity,
 )
 
@@ -207,3 +209,50 @@ async def anonymize_text(
     except Exception as e:
         raise _failure("Text anonymization", e)
     return analysis.anonymize_response(request, result)
+
+
+# The NLP engines an analysis can run on; the `nlp_engine` a request names.
+NLP_ENGINES = ("spacy", "transformers")
+
+
+@text_analysis_router.get("/entity-types")
+async def entity_types(
+    nlp_engine: Optional[str] = Query(default=None),
+) -> EntityTypesResponse:
+    """List the entity types this service can report, for the given NLP engine.
+
+    Read-only and loads no model. ``requestable_entity_types`` are the values
+    the ``entities`` filter of /analyze and /anonymize accepts;
+    ``pattern_entity_types`` come from the pattern recognizers, which run on
+    every analysis whatever the engine. ``entity_types`` is both, without
+    duplicates, requestable types first. A caller (OpenRegister, for an app
+    that maps entity types to something) uses it instead of a list of its own.
+
+    Args:
+        nlp_engine: The engine to list for; the service default when omitted.
+
+    Returns:
+        EntityTypesResponse with the engine, language and the type lists.
+
+    Raises:
+        HTTPException: 400 when the engine is not one this service runs.
+    """
+    engine = (nlp_engine or analysis_settings.DEFAULT_NLP_ENGINE).lower()
+    if engine not in NLP_ENGINES:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Unknown nlp_engine: {engine}. Supported: {', '.join(NLP_ENGINES)}",
+        )
+    # Imported here: the engine module pulls in presidio, which the other
+    # text routes only load when they analyze.
+    from src.api.analysis.engine import pattern_entity_types
+
+    requestable = list(settings.SUPPORTED_PII_ENTITIES_TO_ANONYMIZE)
+    patterns = pattern_entity_types()
+    return EntityTypesResponse(
+        nlp_engine=engine,
+        language=analysis_settings.DEFAULT_LANGUAGE,
+        entity_types=list(dict.fromkeys(requestable + patterns)),
+        requestable_entity_types=requestable,
+        pattern_entity_types=patterns,
+    )
