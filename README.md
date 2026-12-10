@@ -134,7 +134,7 @@ resources:
 
 Voor productie gebruik:
 
-1. **Authenticatie (verplicht)**: alle routes onder `/api/v1/documents` en de tekstroutes `/api/v1/analyze` en `/api/v1/anonymize` vragen HTTP Basic. Zonder wachtwoord weigert de service elk van die verzoeken met 401; alleen `/api/v1/health` blijft zonder inloggen bereikbaar. Open Register stuurt deze gegevens mee zodra je bij een externe OpenAnonymiser een gebruikersnaam en wachtwoord invult. Zet de gegevens in een Kubernetes secret en verwijs ernaar met `app.auth.existingSecret`:
+1. **Authenticatie (verplicht)**: alle routes onder `/api/v1/documents` en de tekstroutes `/api/v1/analyze`, `/api/v1/anonymize` en `/api/v1/entity-types` vragen HTTP Basic. Zonder wachtwoord weigert de service elk van die verzoeken met 401; alleen `/api/v1/health` blijft zonder inloggen bereikbaar. Open Register stuurt deze gegevens mee zodra je bij een externe OpenAnonymiser een gebruikersnaam en wachtwoord invult. Zet de gegevens in een Kubernetes secret en verwijs ernaar met `app.auth.existingSecret`:
 ```bash
 kubectl -n <namespace> create secret generic anonymiq-basic-auth \
   --from-literal=username=<gebruiker> \

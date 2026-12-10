@@ -4,6 +4,11 @@ Alle belangrijke wijzigingen in dit project worden in dit bestand gedocumenteerd
 
 De opmaak is gebaseerd op [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) en dit project maakt gebruik van [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- `GET /api/v1/entity-types` (HTTP Basic, laadt geen model): de entiteittypen die de service kan rapporteren voor een NLP-engine (`?nlp_engine=spacy|transformers`), als `requestable_entity_types` (wat het `entities`-filter van /analyze en /anonymize accepteert), `pattern_entity_types` (de patroonherkenners, die bij elke analyse draaien) en `entity_types` (beide, zonder dubbelen). Een onbekende engine geeft 400.
+
 ## [1.2.0] - 2025-01-30
 
 ### Added

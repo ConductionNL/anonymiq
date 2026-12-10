@@ -128,6 +128,15 @@ _RECOGNIZERS = (
 )
 
 
+def pattern_entity_types() -> list[str]:
+    """Return the entity type each pattern recognizer reports, in registry order.
+
+    The pattern recognizers run on every analysis whatever NLP engine is
+    chosen, so these types can appear in any result.
+    """
+    return [recognizer.ENTITY for recognizer in _RECOGNIZERS]
+
+
 def _pattern_analyzer() -> AnalyzerEngine:
     """Return presidio's AnalyzerEngine with the Dutch pattern recognizers.
 

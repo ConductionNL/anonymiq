@@ -20,6 +20,7 @@ TEXT = "Jan de Vries woont in Utrecht."
 TEXT_ROUTES = [
     ("POST", "/api/v1/analyze", {"json": {"text": TEXT}}),
     ("POST", "/api/v1/anonymize", {"json": {"text": TEXT}}),
+    ("GET", "/api/v1/entity-types", {}),
 ]
 ROUTE_IDS = [path for _, path, _ in TEXT_ROUTES]
 
@@ -56,7 +57,7 @@ def stub_analyzer(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_the_table_covers_every_text_route() -> None:
     """A text route added later must be added to this table too."""
-    text_paths = {"/api/v1/analyze", "/api/v1/anonymize"}
+    text_paths = {"/api/v1/analyze", "/api/v1/anonymize", "/api/v1/entity-types"}
     registered = {
         (method, api_router.prefix + route.path)
         for route in text_analysis.text_analysis_router.routes
@@ -113,6 +114,7 @@ def test_no_configured_password_refuses_everyone(
     from src.api.config import settings
 
     monkeypatch.setattr(settings, "BASIC_AUTH_PASSWORD", "")
-    for _, path, kwargs in TEXT_ROUTES:
-        assert client.post(path, auth=("admin", ""), **kwargs).status_code == 401
-        assert client.post(path, auth=VALID_AUTH, **kwargs).status_code == 401
+    for method, path, kwargs in TEXT_ROUTES:
+        empty = client.request(method, path, auth=("admin", ""), **kwargs)
+        assert empty.status_code == 401
+        assert client.request(method, path, auth=VALID_AUTH, **kwargs).status_code == 401
