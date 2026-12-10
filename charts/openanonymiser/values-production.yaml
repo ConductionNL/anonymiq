@@ -34,10 +34,10 @@ ingress:
 resources:
   limits:
     cpu: 2000m
-    memory: 12Gi
+    memory: 13Gi
   requests:
     cpu: 1000m
-    memory: 6Gi
+    memory: 7Gi
 
 # Enable autoscaling
 autoscaling:
