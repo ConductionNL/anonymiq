@@ -63,12 +63,25 @@ ARG YUNET_SHA256="8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552f
 # LICENSE_PLATE: LPD_YuNet 2023mar, Apache-2.0.
 ARG LPD_YUNET_URL="https://huggingface.co/opencv/license_plate_detection_yunet/resolve/main/license_plate_detection_lpd_yunet_2023mar.onnx"
 ARG LPD_YUNET_SHA256="6d4978a7b6d25514d5e24811b82bfb511d166bdd8ca3b03aa63c1623d4d039c7"
+# SIGNATURE: tech4humans conditional-detr-50-signature-detector, Apache-2.0,
+# pinned to one Hugging Face revision; every file is checked.
+ARG SIGNATURE_REPO="https://huggingface.co/tech4humans/conditional-detr-50-signature-detector/resolve/9582471a229a9cbbe721e56dcd4e95e1fef7cb8b"
+ARG SIGNATURE_MODEL_SHA256="d76af422bc714de4e13e585e25ed5cf64f2934c795f70450f642a3769c363bde"
+ARG SIGNATURE_CONFIG_SHA256="7824c75d76c3c73daf0411d2e6da3d66ddab9e9a0ff545b948d9e2d62fcac3e7"
+ARG SIGNATURE_PREPROCESSOR_SHA256="191f9d2429a42bc4d3a0f0a67e3e2d8e38436d733ffd68679e7202c3767b8e4f"
 ENV IMAGE_REGIONS_MODEL_DIR=/app/models
 RUN set -eux; mkdir -p /app/models; \
     curl -fsSL "$YUNET_URL" -o /app/models/face_detection_yunet_2023mar.onnx; \
     echo "$YUNET_SHA256  /app/models/face_detection_yunet_2023mar.onnx" | sha256sum -c -; \
     curl -fsSL "$LPD_YUNET_URL" -o /app/models/license_plate_detection_lpd_yunet_2023mar.onnx; \
-    echo "$LPD_YUNET_SHA256  /app/models/license_plate_detection_lpd_yunet_2023mar.onnx" | sha256sum -c -
+    echo "$LPD_YUNET_SHA256  /app/models/license_plate_detection_lpd_yunet_2023mar.onnx" | sha256sum -c -; \
+    SIG=/app/models/signature_conditional_detr_50; mkdir -p "$SIG"; \
+    curl -fsSL "$SIGNATURE_REPO/model.safetensors" -o "$SIG/model.safetensors"; \
+    curl -fsSL "$SIGNATURE_REPO/config.json" -o "$SIG/config.json"; \
+    curl -fsSL "$SIGNATURE_REPO/preprocessor_config.json" -o "$SIG/preprocessor_config.json"; \
+    printf '%s  %s\n' "$SIGNATURE_MODEL_SHA256" "$SIG/model.safetensors" \
+      "$SIGNATURE_CONFIG_SHA256" "$SIG/config.json" \
+      "$SIGNATURE_PREPROCESSOR_SHA256" "$SIG/preprocessor_config.json" | sha256sum -c -
 
 
 COPY --chown=presidio:presidio src/api ./src/api

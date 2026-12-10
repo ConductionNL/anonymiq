@@ -1,11 +1,15 @@
 # Image-region evaluation corpus
 
-Corpus version 1 (10 Dec 2026). Synthetic only: no real person, signature,
+Corpus version 2 (10 Dec 2026). Synthetic only: no real person, signature,
 face or registration appears in it.
 
-- `corpus/signed-letter-*.png`: a letter page (grey bars for typed lines) with
-  one drawn signature, random pen strokes from a fixed seed. `signed-letter-p2.png`
-  is labelled as page 2.
+- `corpus/signed-letter-*.png` (20, plus `signed-letter-p2.png`): a letter page
+  with typed Dutch filler sentences, "Met vriendelijke groet," and one
+  generated cursive signature (a capital loop, slanted trochoid loops of
+  varying height, mostly an underline flourish), all from a fixed seed. The
+  label is the bounding box of the ink. `signed-letter-p2.png` is labelled as
+  page 2. Version 1 drew random zig-zag strokes and grey bars instead of text;
+  they did not look like handwriting.
 - `corpus/plate-*.png`: a drawn car rear with a yellow Dutch-style plate and a
   made-up registration.
 - `corpus/text-only-*.png`: typed lines only; nothing to find (negatives).

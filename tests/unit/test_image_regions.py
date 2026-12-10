@@ -180,6 +180,17 @@ def test_about_lists_models(client: TestClient, with_detector) -> None:
     assert about["limits"]["maxPixels"] == 40_000_000
 
 
+def test_about_lists_models_and_evaluation(client: TestClient, with_detector) -> None:
+    """The about answer carries the shipped per-class evaluation (3.3)."""
+    from src.api.image_regions.registry import read_evaluation
+
+    with_detector(ImageRegionDetector(models=[StubSignatureModel()]))
+    about = client.get(URL + "/about", auth=VALID_AUTH).json()
+    assert about["evaluation"] == read_evaluation()
+    assert about["evaluation"]["iou"] == 0.5
+    assert about["evaluation"]["classes"]["SIGNATURE"]["recall"] >= 0.9
+
+
 def test_the_image_is_not_logged(
     client: TestClient, with_detector, caplog: pytest.LogCaptureFixture
 ) -> None:

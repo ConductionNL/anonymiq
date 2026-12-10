@@ -26,6 +26,7 @@ from src.api.image_regions.detector import (
     decode_image,
     image_region_detector,
 )
+from src.api.image_regions.registry import read_evaluation
 
 logger = logging.getLogger(__name__)
 
@@ -129,4 +130,5 @@ def image_regions_about() -> dict:
         ],
         "limits": {"maxPixels": MAX_PIXELS, "maxBodyBytes": MAX_BODY_BYTES},
         "timeoutSeconds": detector.timeout_seconds,
+        "evaluation": read_evaluation(),
     }

@@ -2,8 +2,9 @@
 
 Deterministic (fixed seeds): letters with a drawn signature, number plates on a
 drawn car, and blank or text-only pages as negatives. No real personal data:
-the text is placeholder lines, the signatures are random pen strokes, the
-plates carry made-up registrations. Run from the repository root:
+the text is placeholder Dutch filler sentences, the signatures are generated
+cursive loops (trochoids with a slant, a capital loop and an underline
+flourish, not anyone's hand), the plates carry made-up registrations. Run from the repository root:
 
     uv run python scripts/make_image_region_corpus.py
 
@@ -18,36 +19,77 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 OUT = Path("tests/fixtures/image-regions")
-CORPUS_VERSION = "1"
+CORPUS_VERSION = "2"
+SIGNED_LETTERS = 20
+FILLER = (
+    "Hierbij ontvangt u het besluit op uw verzoek van vorige maand.",
+    "Wij hebben uw aanvraag zorgvuldig beoordeeld en besproken.",
+    "Tegen dit besluit kunt u binnen zes weken bezwaar maken.",
+    "Voor vragen kunt u contact opnemen met het klantcontactcentrum.",
+    "De stukken liggen ter inzage op het gemeentehuis.",
+    "Wij vertrouwen erop u hiermee voldoende te hebben ingelicht.",
+)
 PAGE = (850, 1100)
 
 
 def _text_lines(
     draw: ImageDraw.ImageDraw, rng: random.Random, top: int, bottom: int
 ) -> None:
-    """Grey bars standing in for lines of typed text."""
+    """Lines of typed placeholder text (filler sentences, no personal data)."""
+    font = ImageFont.load_default(size=15)
     y = top
     while y < bottom:
-        width = rng.randint(380, 700)
-        draw.rectangle([80, y, 80 + width, y + 9], fill=(70, 70, 70))
+        draw.text((80, y), rng.choice(FILLER), fill=(30, 30, 30), font=font)
         y += rng.randint(22, 30)
 
 
 def _signature(
-    draw: ImageDraw.ImageDraw, rng: random.Random, box: tuple[int, int, int, int]
-) -> None:
-    """Random connected pen strokes inside the box."""
-    x0, y0, x1, y1 = box
-    for _ in range(rng.randint(2, 3)):
-        points = []
-        x = rng.uniform(x0 + 5, x0 + (x1 - x0) * 0.3)
-        phase = rng.uniform(0, math.pi)
-        while x < x1 - 5:
-            mid = (y0 + y1) / 2
-            amp = (y1 - y0) * rng.uniform(0.2, 0.45)
-            points.append((x, mid + amp * math.sin(phase + x / rng.uniform(6, 14))))
-            x += rng.uniform(2, 5)
-        draw.line(points, fill=(20, 30, 120), width=rng.randint(2, 3), joint="curve")
+    draw: ImageDraw.ImageDraw, rng: random.Random, origin: tuple[int, int], width: int
+) -> tuple[int, int, int, int]:
+    """Draw a generated cursive signature; return the bounding box of its ink.
+
+    A capital loop, then a run of slanted trochoid loops (cursive letters), then
+    an underline flourish. Shapes come from the seed only.
+    """
+    x0, y0 = origin
+    base = y0 + 60
+    slant = rng.uniform(0.15, 0.45)
+    ink = (rng.randint(10, 40), rng.randint(20, 50), rng.randint(90, 150))
+    pen = rng.randint(2, 3)
+    points: list[tuple[float, float]] = []
+    big = rng.uniform(28, 42)
+    for step in range(40):
+        a = step / 39 * 2 * math.pi
+        points.append((x0 + 18 + 14 * math.sin(a), base - big + big * math.cos(a)))
+    x = x0 + 30.0
+    end = x0 + width * rng.uniform(0.7, 0.95)
+    t = 0.0
+    while x < end:
+        radius = rng.uniform(5, 15)
+        height = radius * rng.choice((0.8, 1.0, 1.3, 2.0, 3.0))
+        wobble = rng.uniform(-5, 5)
+        for _ in range(10):
+            t += math.pi / 5
+            px = x + radius * rng.uniform(0.5, 1.1) * math.sin(t)
+            py = base + wobble - height * (1 - math.cos(t)) / 2
+            points.append((px + (base - py) * slant, py))
+            x += radius * rng.uniform(0.08, 0.3)
+    draw.line(points, fill=ink, width=pen, joint="curve")
+    flourish = [
+        (x0 + 10 + i * (end - x0) / 30, base + 12 + 6 * math.sin(i / 30 * math.pi))
+        for i in range(31)
+    ]
+    if rng.random() < 0.7:
+        draw.line(flourish, fill=ink, width=pen, joint="curve")
+        points += flourish
+    xs = [p[0] for p in points]
+    ys = [p[1] for p in points]
+    return (
+        int(min(xs)) - pen,
+        int(min(ys)) - pen,
+        int(math.ceil(max(xs))) + pen,
+        int(math.ceil(max(ys))) + pen,
+    )
 
 
 def signed_letter(seed: int, page: int) -> tuple[Image.Image, list[dict]]:
@@ -56,10 +98,12 @@ def signed_letter(seed: int, page: int) -> tuple[Image.Image, list[dict]]:
     image = Image.new("RGB", PAGE, "white")
     draw = ImageDraw.Draw(image)
     _text_lines(draw, rng, 120, 640)
-    x0 = rng.randint(80, 420)
-    y0 = rng.randint(700, 880)
-    box = (x0, y0, x0 + rng.randint(220, 320), y0 + rng.randint(70, 110))
-    _signature(draw, rng, box)
+    draw.text(
+        (80, 680), "Met vriendelijke groet,", fill=(30, 30, 30),
+        font=ImageFont.load_default(size=15),
+    )
+    origin = (rng.randint(80, 420), rng.randint(700, 860))
+    box = _signature(draw, rng, origin, rng.randint(200, 320))
     _text_lines(draw, rng, box[3] + 20, box[3] + 50)
     return image, [_label("SIGNATURE", box, PAGE, page)]
 
@@ -119,7 +163,7 @@ def main() -> None:
     corpus.mkdir(parents=True, exist_ok=True)
     items: dict[str, tuple[Image.Image, list[dict]]] = {}
     items["signed-letter-p2.png"] = signed_letter(2, 2)
-    for n in range(1, 6):
+    for n in range(1, SIGNED_LETTERS + 1):
         items[f"signed-letter-{n:02d}.png"] = signed_letter(100 + n, 1)
     for n in range(1, 6):
         items[f"plate-{n:02d}.png"] = plate(200 + n)

@@ -10,14 +10,19 @@ import os
 from pathlib import Path
 from typing import Any, Callable, Optional
 
-from src.api.image_regions import face, plate
+from src.api.image_regions import face, plate, signature
 from src.api.image_regions.detector import ClassModel, ImageRegionDetector, ModelRecord
 
 EVALUATION_FILE = Path(__file__).with_name("evaluation.json")
 DEFAULT_RECALL_FLOOR = 0.9
 
-# Class name to (weights file name, loader, record).
+# Class name to (weights file or directory name, loader, record).
 LOADERS: dict[str, tuple[str, Callable[[Path], Optional[Any]], ModelRecord]] = {
+    "SIGNATURE": (
+        "signature_conditional_detr_50",
+        signature.load,
+        signature.record(),
+    ),
     "FACE": ("face_detection_yunet_2023mar.onnx", face.load, face.record()),
     "LICENSE_PLATE": (
         "license_plate_detection_lpd_yunet_2023mar.onnx",
