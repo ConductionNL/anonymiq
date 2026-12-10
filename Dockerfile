@@ -60,10 +60,15 @@ RUN MODEL_NAME="wietsedv/bert-base-dutch-cased-finetuned-conll2002-ner" && \
 # the build fails when the downloaded weights differ. FACE: YuNet 2023mar, MIT.
 ARG YUNET_URL="https://huggingface.co/opencv/face_detection_yunet/resolve/main/face_detection_yunet_2023mar.onnx"
 ARG YUNET_SHA256="8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4"
+# LICENSE_PLATE: LPD_YuNet 2023mar, Apache-2.0.
+ARG LPD_YUNET_URL="https://huggingface.co/opencv/license_plate_detection_yunet/resolve/main/license_plate_detection_lpd_yunet_2023mar.onnx"
+ARG LPD_YUNET_SHA256="6d4978a7b6d25514d5e24811b82bfb511d166bdd8ca3b03aa63c1623d4d039c7"
 ENV IMAGE_REGIONS_MODEL_DIR=/app/models
 RUN set -eux; mkdir -p /app/models; \
     curl -fsSL "$YUNET_URL" -o /app/models/face_detection_yunet_2023mar.onnx; \
-    echo "$YUNET_SHA256  /app/models/face_detection_yunet_2023mar.onnx" | sha256sum -c -
+    echo "$YUNET_SHA256  /app/models/face_detection_yunet_2023mar.onnx" | sha256sum -c -; \
+    curl -fsSL "$LPD_YUNET_URL" -o /app/models/license_plate_detection_lpd_yunet_2023mar.onnx; \
+    echo "$LPD_YUNET_SHA256  /app/models/license_plate_detection_lpd_yunet_2023mar.onnx" | sha256sum -c -
 
 
 COPY --chown=presidio:presidio src/api ./src/api
