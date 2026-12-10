@@ -22,6 +22,7 @@ D6 and D5. Every test named here fails on `development` today: there is no
   - Test: pytest `tests/test_image_regions_evaluation.py::test_every_offered_class_meets_the_recall_floor`.
 
   - 10 Dec 2026 (live-a5): the gate is in place (`src/api/image_regions/registry.py`: a loaded model is offered only when `evaluation.json` shows recall at or above `IMAGE_REGIONS_RECALL_FLOOR`, default 0.9); the corpus (2.1) and the measured `evaluation.json` are still open, so FACE is loaded but not offered.
+  - 10 Dec 2026 (live-a5): `src/api/image_regions/evaluation.py` measures precision and recall per class at IoU 0.5 (each label matched once, highest confidence first) and writes the document the registry reads; `tests/unit/test_image_regions_evaluation.py::test_every_offered_class_meets_the_recall_floor` green. No class has a measured `evaluation.json` yet: SIGNATURE and LICENSE_PLATE have no model, FACE has no corpus images.
 ## 3. The route
 
 - [ ] 3.1 `src/api/routers/image_regions.py` (router included in `src/api/routers/__init__.py`), `src/api/image_regions/detector.py` (load models at start, classes that loaded and met the floor), DTOs in `src/api/dtos.py`. Size and decode checks before any model runs.
