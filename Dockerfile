@@ -56,6 +56,16 @@ RUN MODEL_NAME="wietsedv/bert-base-dutch-cased-finetuned-conll2002-ner" && \
     print('Model downloaded successfully!')"
 
 
+# Image-region models (object-detection-in-page-images 1.2), pinned by sha256:
+# the build fails when the downloaded weights differ. FACE: YuNet 2023mar, MIT.
+ARG YUNET_URL="https://huggingface.co/opencv/face_detection_yunet/resolve/main/face_detection_yunet_2023mar.onnx"
+ARG YUNET_SHA256="8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4"
+ENV IMAGE_REGIONS_MODEL_DIR=/app/models
+RUN set -eux; mkdir -p /app/models; \
+    curl -fsSL "$YUNET_URL" -o /app/models/face_detection_yunet_2023mar.onnx; \
+    echo "$YUNET_SHA256  /app/models/face_detection_yunet_2023mar.onnx" | sha256sum -c -
+
+
 COPY --chown=presidio:presidio src/api ./src/api
 COPY --chown=presidio:presidio api.py ./
 COPY --chown=presidio:presidio scripts/healthcheck.py ./scripts/

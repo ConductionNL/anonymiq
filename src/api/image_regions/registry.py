@@ -1,0 +1,66 @@
+"""Build the detector from the models on disk and the evaluation (REQ-IOD-002).
+
+A class is offered only when its model loaded with the pinned hash AND the
+evaluation on the corpus shows a recall at or above the floor. Without an
+evaluation entry a loaded model is listed in ``about`` but not offered.
+"""
+
+import json
+import os
+from pathlib import Path
+from typing import Any, Callable, Optional
+
+from src.api.image_regions import face
+from src.api.image_regions.detector import ClassModel, ImageRegionDetector, ModelRecord
+
+EVALUATION_FILE = Path(__file__).with_name("evaluation.json")
+DEFAULT_RECALL_FLOOR = 0.9
+
+# Class name to (weights file name, loader, record).
+LOADERS: dict[str, tuple[str, Callable[[Path], Optional[Any]], ModelRecord]] = {
+    "FACE": ("face_detection_yunet_2023mar.onnx", face.load, face.record()),
+}
+
+
+def read_evaluation(path: Path = EVALUATION_FILE) -> dict[str, Any]:
+    """The per-class evaluation, or an empty one when there is none yet."""
+    try:
+        data = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def meets_floor(evaluation: dict[str, Any], entity_type: str, floor: float) -> bool:
+    """Whether the class's measured recall reaches the floor."""
+    entry = evaluation.get("classes", {}).get(entity_type)
+    if not isinstance(entry, dict):
+        return False
+    recall = entry.get("recall")
+    return isinstance(recall, (int, float)) and recall >= floor
+
+
+def build_detector(
+    model_dir: Path,
+    evaluation: dict[str, Any],
+    floor: float,
+    loaders: Optional[dict] = None,
+) -> ImageRegionDetector:
+    """Load every model that is there; offer those that meet the floor."""
+    models: list[ClassModel] = []
+    records: list[ModelRecord] = []
+    for entity_type, (file_name, loader, record) in (loaders or LOADERS).items():
+        model = loader(model_dir / file_name)
+        if model is None:
+            continue
+        records.append(record)
+        if meets_floor(evaluation, entity_type, floor):
+            models.append(model)
+    return ImageRegionDetector(models=models, records=records)
+
+
+def detector_from_environment() -> ImageRegionDetector:
+    """The detector for this process, from IMAGE_REGIONS_MODEL_DIR and the floor."""
+    model_dir = Path(os.getenv("IMAGE_REGIONS_MODEL_DIR", "models"))
+    floor = float(os.getenv("IMAGE_REGIONS_RECALL_FLOOR", str(DEFAULT_RECALL_FLOOR)))
+    return build_detector(model_dir, read_evaluation(), floor)

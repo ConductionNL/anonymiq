@@ -1,8 +1,8 @@
 """The image-region detector: which classes are offered, and running them.
 
-A class is offered only when its model loaded (REQ-IOD-002). Until a model is
-registered no class is offered, and the route refuses to answer "no regions":
-an absent class must never read as a clean page.
+A class is offered only when its model loaded and met the recall floor
+(REQ-IOD-002, see ``registry``). With no class offered the route refuses to
+answer "no regions": an absent class must never read as a clean page.
 """
 
 import io
@@ -140,8 +140,11 @@ _detector: Optional[ImageRegionDetector] = None
 
 
 def image_region_detector() -> ImageRegionDetector:
-    """The process-wide detector; models are registered here once they exist."""
+    """The process-wide detector, built once from the models on disk."""
     global _detector
     if _detector is None:
-        _detector = ImageRegionDetector()
+        # Imported here: the registry imports the class models, which import this.
+        from src.api.image_regions.registry import detector_from_environment
+
+        _detector = detector_from_environment()
     return _detector
