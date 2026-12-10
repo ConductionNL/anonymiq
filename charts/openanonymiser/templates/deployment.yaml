@@ -108,6 +108,14 @@ spec:
             {{- end }}
             - name: ALLOWED_ORIGINS
               value: {{ (.Values.app.cors).allowedOrigins | default "" | quote }}
+            {{- with .Values.app.imageRegions }}
+            - name: IMAGE_REGIONS_MODEL_DIR
+              value: {{ .modelDir | default "/app/models" | quote }}
+            - name: IMAGE_REGIONS_RECALL_FLOOR
+              value: {{ .recallFloor | default "0.9" | quote }}
+            - name: IMAGE_REGIONS_TIMEOUT_SECONDS
+              value: {{ .timeoutSeconds | default "30" | quote }}
+            {{- end }}
             # Data directory configuration for persistent volume
             - name: LOG_DIR
               value: "/app/data/logs"

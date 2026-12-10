@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 
+import pytest
 from PIL import Image
 
 from src.api.image_regions import registry
@@ -99,3 +100,16 @@ def test_the_written_document_reads_back(tmp_path: Path) -> None:
     document = evaluate_all([_Oracle()], ROOT / "corpus", LABELS)
     write(document, tmp_path / "evaluation.json")
     assert registry.read_evaluation(tmp_path / "evaluation.json") == document
+
+
+def test_the_timeout_comes_from_the_environment(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """IMAGE_REGIONS_TIMEOUT_SECONDS sets the per-page timeout; 0 keeps the default."""
+    from src.api.image_regions.detector import DEFAULT_TIMEOUT_SECONDS
+
+    monkeypatch.setenv("IMAGE_REGIONS_MODEL_DIR", str(tmp_path))
+    monkeypatch.setenv("IMAGE_REGIONS_TIMEOUT_SECONDS", "12.5")
+    assert registry.detector_from_environment().timeout_seconds == 12.5
+    monkeypatch.setenv("IMAGE_REGIONS_TIMEOUT_SECONDS", "0")
+    assert registry.detector_from_environment().timeout_seconds == DEFAULT_TIMEOUT_SECONDS

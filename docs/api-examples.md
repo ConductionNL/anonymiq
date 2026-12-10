@@ -79,7 +79,7 @@ curl -s -u USER:PASS "BASE/api/v1/entity-types?nlp_engine=spacy"
 
 ## Image regions
 
-Objects (signatures, faces, number plates) in one page image, in OpenRegister's region shape. Until a model is loaded no class is offered and the route answers 503, never an empty 200.
+Objects (signatures, faces, number plates) in one page image, in OpenRegister's region shape. A class is offered only when its model is loaded and its measured recall reaches the floor. Today that is SIGNATURE only: read `detector.classes` in the answer, and do not take an absent face or plate as a clean page. With no class offered the route answers 503, never an empty 200.
 
 ```bash
 curl -s -u USER:PASS -X POST BASE/api/v1/image/regions \
@@ -88,5 +88,12 @@ curl -s -u USER:PASS -X POST BASE/api/v1/image/regions \
 curl -s -u USER:PASS BASE/api/v1/image/regions/about
 ```
 
-An undecodable image answers 422, an image over 40 megapixels or 25 MB 413, a model timeout 503.
+An undecodable image answers 422, an image over 40 megapixels or 25 MB 413, a model timeout 503. The about answer lists the models (licence, sha256) and the per-class `evaluation`.
+
+Example answer:
+
+```json
+{"regions": [{"page": 2, "box": {"x": 0.40, "y": 0.71, "w": 0.31, "h": 0.07}, "entityType": "SIGNATURE", "confidence": 0.89}],
+ "detector": {"name": "anonymiq-image-regions", "version": "0.1.0", "classes": ["SIGNATURE"]}}
+```
 

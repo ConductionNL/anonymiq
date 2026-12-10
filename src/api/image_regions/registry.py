@@ -11,7 +11,12 @@ from pathlib import Path
 from typing import Any, Callable, Optional
 
 from src.api.image_regions import face, plate, signature
-from src.api.image_regions.detector import ClassModel, ImageRegionDetector, ModelRecord
+from src.api.image_regions.detector import (
+    DEFAULT_TIMEOUT_SECONDS,
+    ClassModel,
+    ImageRegionDetector,
+    ModelRecord,
+)
 
 EVALUATION_FILE = Path(__file__).with_name("evaluation.json")
 DEFAULT_RECALL_FLOOR = 0.9
@@ -70,7 +75,17 @@ def build_detector(
 
 
 def detector_from_environment() -> ImageRegionDetector:
-    """The detector for this process, from IMAGE_REGIONS_MODEL_DIR and the floor."""
+    """The detector for this process, from IMAGE_REGIONS_* settings.
+
+    IMAGE_REGIONS_MODEL_DIR (weights), IMAGE_REGIONS_RECALL_FLOOR (default 0.9)
+    and IMAGE_REGIONS_TIMEOUT_SECONDS (per image, default 30).
+    """
     model_dir = Path(os.getenv("IMAGE_REGIONS_MODEL_DIR", "models"))
     floor = float(os.getenv("IMAGE_REGIONS_RECALL_FLOOR", str(DEFAULT_RECALL_FLOOR)))
-    return build_detector(model_dir, read_evaluation(), floor)
+    detector = build_detector(model_dir, read_evaluation(), floor)
+    timeout = float(
+        os.getenv("IMAGE_REGIONS_TIMEOUT_SECONDS", str(DEFAULT_TIMEOUT_SECONDS))
+    )
+    if timeout > 0:
+        detector.timeout_seconds = timeout
+    return detector

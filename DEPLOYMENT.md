@@ -42,6 +42,25 @@ ghcr.io/conductionnl/anonymiq:main                      # production
 ghcr.io/conductionnl/anonymiq:latest                    # the latest release
 ```
 
+## Image regions
+
+`POST /api/v1/image/regions` runs models that are baked into the image at
+`/app/models` and pinned by sha256 in the `Dockerfile` (the build fails on a
+changed hash). The chart sets them under `app.imageRegions`:
+
+| value | env | default | meaning |
+|---|---|---|---|
+| `modelDir` | `IMAGE_REGIONS_MODEL_DIR` | `/app/models` | where the weights are |
+| `recallFloor` | `IMAGE_REGIONS_RECALL_FLOOR` | `0.9` | a class is offered only when its measured recall reaches this; never lower it to make a class pass |
+| `timeoutSeconds` | `IMAGE_REGIONS_TIMEOUT_SECONDS` | `30` | per page; past it the route answers 503 |
+
+The route uses the same HTTP Basic credentials as the other routes
+(`app.auth`, preferably `existingSecret`). There is no separate API key. The
+models add about 1 GB to the pod's memory (0.85 GB peak RSS measured with all
+three loaded), and the chart's memory requests and limits include it. Which
+classes are offered, and on what evidence: `docs/image-regions.md` and
+`GET /api/v1/image/regions/about`.
+
 ## 🧪 Testing Commands
 
 ### Local Testing

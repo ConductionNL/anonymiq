@@ -57,13 +57,16 @@ ingress:
       hosts:
         - api.openanonymiser.commonground.nu
 
+# Memory includes about 1Gi for the image-region models (SIGNATURE on PyTorch,
+# FACE and LICENSE_PLATE on ONNX Runtime): measured 0.85 GB peak RSS loading
+# all three and running a page, 10 Dec 2026.
 resources:
   limits:
     cpu: 1500m
-    memory: 8Gi
+    memory: 9Gi
   requests:
     cpu: 500m
-    memory: 4Gi
+    memory: 5Gi
 
 persistence:
   enabled: true
@@ -125,3 +128,12 @@ app:
   # A wildcard is refused at startup.
   cors:
     allowedOrigins: ""
+  # POST /api/v1/image/regions (object-detection-in-page-images). The weights
+  # are baked into the image at modelDir, pinned by sha256. A class is offered
+  # only when its measured recall reaches recallFloor; never lower it to make a
+  # class pass. timeoutSeconds bounds one page; past it the route answers 503.
+  # The route sits behind the same HTTP Basic credentials as the others.
+  imageRegions:
+    modelDir: "/app/models"
+    recallFloor: "0.9"
+    timeoutSeconds: "30"
