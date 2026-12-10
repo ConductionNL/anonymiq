@@ -23,16 +23,19 @@ D6 and D5. Every test named here fails on `development` today: there is no
 - [ ] 3.1 `src/api/routers/image_regions.py` (router included in `src/api/routers/__init__.py`), `src/api/image_regions/detector.py` (load models at start, classes that loaded and met the floor), DTOs in `src/api/dtos.py`. Size and decode checks before any model runs.
   - Test: pytest `tests/test_image_regions.py::test_a_signature_on_page_two_is_found`, `::test_an_undecodable_image_is_422`, `::test_an_oversized_image_is_413`, `::test_a_model_timeout_is_503`, `::test_a_missing_model_drops_its_class`. Show `test_a_signature_on_page_two_is_found` failing on `development` first (404); paste the line in the PR body.
   - Wiring: the tests call the route through FastAPI's `TestClient` on `src.api.main.app`, so the router is proven reachable from the app, not only importable.
+  - 10 Dec 2026 (live-a5, model-independent half): `src/api/image_region_routes.py` (router included in `src/api/routes.py`, the repo's router file since the sig refactor), `src/api/image_regions/detector.py` (class registry, timeout, in-memory decode with Pillow, 25 MB and 40 MP limits, PNG/JPEG/TIFF/WebP only). Green: `tests/unit/test_image_regions.py::test_an_undecodable_image_is_422`, `::test_an_oversized_image_is_413`, `::test_a_model_timeout_is_503`, `::test_a_missing_model_drops_its_class`, plus the answer shape with a stub model. Fail closed: with no class loaded the route answers 503, never 200 with no regions, because OpenRegister's `AnonymiqRegionDetector` does not read `detector.classes` yet. Still open: `test_a_signature_on_page_two_is_found` with a real model (1.1) and the fixture (2.1).
 - [ ] 3.2 The contract with OpenRegister: copy the recorded request and response that `openregister/anonymisation-image-seam`'s `AnonymiqImageRegionsContractTest` pins into `tests/fixtures/image-regions/openregister-contract.json`, and test the answer against it. If that OpenRegister test has not merged, stop and say so in the PR body; do not invent the shape.
   - Test: pytest `tests/test_image_regions_contract.py::test_the_answer_matches_openregisters_contract`.
 - [ ] 3.3 `GET /api/v1/image/regions/about`.
   - Test: pytest `tests/test_image_regions.py::test_about_lists_models_and_evaluation`.
 
+  - 10 Dec 2026 (live-a5): route built (name, version, classes, knownClasses, models with licence and sha256, limits, timeout); the evaluation half waits on 2.2.
 ## 4. Privacy and access
 
 - [ ] 4.1 In-memory processing, the log line, the optional bearer key and the startup warning.
   - Test: pytest `tests/test_image_regions.py::test_the_image_is_not_logged_or_stored`, `::test_a_configured_key_is_required`, `::test_no_key_configured_logs_one_warning`.
 
+  - 10 Dec 2026 (live-a5): in-memory decode and the log line (request id, size, region count; `::test_the_image_is_not_logged`) done. The bearer key is replaced by the HTTP Basic dependency every route has carried since `fix/text-routes-auth` (fails closed without a password), so `::test_a_configured_key_is_required` and the startup warning are covered by the existing auth tests plus `::test_refuses_a_caller_without_credentials`; DECISION (live-a5): one auth scheme for every route rather than a second key.
 ## 5. Deployment and docs
 
 - [ ] 5.1 `charts/` values for the new settings (`ANONYMIQ_API_KEY` from a secret, `IMAGE_REGIONS_RECALL_FLOOR`, `IMAGE_REGIONS_MIN_CONFIDENCE`), memory and CPU requests sized for the models; `DEPLOYMENT.md` and `docs/api-examples.md` with a curl example.

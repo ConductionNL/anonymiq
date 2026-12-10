@@ -76,3 +76,17 @@ curl -s -u USER:PASS "BASE/api/v1/entity-types?nlp_engine=spacy"
 ```
 
 `requestable_entity_types` are the values the `entities` filter of /analyze and /anonymize accepts; `pattern_entity_types` come from the pattern recognizers, which run on every analysis; `entity_types` is both without duplicates. An unknown `nlp_engine` answers 400.
+
+## Image regions
+
+Objects (signatures, faces, number plates) in one page image, in OpenRegister's region shape. Until a model is loaded no class is offered and the route answers 503, never an empty 200.
+
+```bash
+curl -s -u USER:PASS -X POST BASE/api/v1/image/regions \
+  -H 'Content-Type: application/json' \
+  -d "{\"image\": \"$(base64 -w0 page.png)\", \"page\": 2}"
+curl -s -u USER:PASS BASE/api/v1/image/regions/about
+```
+
+An undecodable image answers 422, an image over 40 megapixels or 25 MB 413, a model timeout 503.
+
