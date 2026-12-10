@@ -1,0 +1,17 @@
+{
+  "_source": "ConductionNL/openregister main, tests/Unit/Contract/AnonymiqImageRegionsContractTest.php (testTheRequestCarriesExactlyImageAndPage, testTheResponseShapeIsReadKeyForKey) and lib/Service/File/AnonymiqRegionDetector.php, recorded 10 Dec 2026.",
+  "route": "/api/v1/image/regions",
+  "method": "POST",
+  "request": {"image": "<base64 page image>", "page": 1},
+  "requestKeys": ["image", "page"],
+  "response": {
+    "regions": [
+      {"page": 1, "box": {"x": 0.1, "y": 0.1, "w": 0.1, "h": 0.1}, "entityType": "FACE", "confidence": 0.8}
+    ],
+    "detector": {"name": "anonymiq", "version": "1.0.0"}
+  },
+  "responseKeys": ["regions", "detector"],
+  "regionKeys": ["page", "box", "entityType", "confidence"],
+  "boxKeys": ["x", "y", "w", "h"],
+  "detectorKeys": ["name", "version"]
+}
