@@ -1,0 +1,224 @@
+{
+  "corpusVersion": "1",
+  "images": {
+    "signed-letter-p2.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 2,
+          "box": {
+            "x": 0.31059,
+            "y": 0.75545,
+            "w": 0.36,
+            "h": 0.09545
+          }
+        }
+      ]
+    },
+    "signed-letter-01.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.34824,
+            "y": 0.65364,
+            "w": 0.31882,
+            "h": 0.08727
+          }
+        }
+      ]
+    },
+    "signed-letter-02.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.21059,
+            "y": 0.75455,
+            "w": 0.32235,
+            "h": 0.09818
+          }
+        }
+      ]
+    },
+    "signed-letter-03.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.11882,
+            "y": 0.74818,
+            "w": 0.28,
+            "h": 0.07091
+          }
+        }
+      ]
+    },
+    "signed-letter-04.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.30471,
+            "y": 0.78091,
+            "w": 0.34,
+            "h": 0.07455
+          }
+        }
+      ]
+    },
+    "signed-letter-05.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.32118,
+            "y": 0.77364,
+            "w": 0.30118,
+            "h": 0.09364
+          }
+        }
+      ]
+    },
+    "plate-01.png": {
+      "size": [
+        960,
+        640
+      ],
+      "labels": [
+        {
+          "entityType": "LICENSE_PLATE",
+          "page": null,
+          "box": {
+            "x": 0.32188,
+            "y": 0.70156,
+            "w": 0.27187,
+            "h": 0.09844
+          }
+        }
+      ]
+    },
+    "plate-02.png": {
+      "size": [
+        960,
+        640
+      ],
+      "labels": [
+        {
+          "entityType": "LICENSE_PLATE",
+          "page": null,
+          "box": {
+            "x": 0.33854,
+            "y": 0.64375,
+            "w": 0.29167,
+            "h": 0.09844
+          }
+        }
+      ]
+    },
+    "plate-03.png": {
+      "size": [
+        960,
+        640
+      ],
+      "labels": [
+        {
+          "entityType": "LICENSE_PLATE",
+          "page": null,
+          "box": {
+            "x": 0.41979,
+            "y": 0.71719,
+            "w": 0.23438,
+            "h": 0.10156
+          }
+        }
+      ]
+    },
+    "plate-04.png": {
+      "size": [
+        960,
+        640
+      ],
+      "labels": [
+        {
+          "entityType": "LICENSE_PLATE",
+          "page": null,
+          "box": {
+            "x": 0.35521,
+            "y": 0.66563,
+            "w": 0.23958,
+            "h": 0.0875
+          }
+        }
+      ]
+    },
+    "plate-05.png": {
+      "size": [
+        960,
+        640
+      ],
+      "labels": [
+        {
+          "entityType": "LICENSE_PLATE",
+          "page": null,
+          "box": {
+            "x": 0.38229,
+            "y": 0.70937,
+            "w": 0.29271,
+            "h": 0.08281
+          }
+        }
+      ]
+    },
+    "text-only-01.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": []
+    },
+    "text-only-02.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": []
+    },
+    "text-only-03.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": []
+    }
+  }
+}
