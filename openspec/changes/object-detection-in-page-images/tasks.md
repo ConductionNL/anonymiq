@@ -8,9 +8,11 @@ D6 and D5. Every test named here fails on `development` today: there is no
 
 - [ ] 1.1 Choose one locally run model per class (SIGNATURE, FACE, LICENSE_PLATE), run through ONNX Runtime or an equivalent permissively licensed runtime. Each model's licence must allow bundling with EUPL-1.2 and government use; no AGPL weights, no remote calls, no download at request time. Record source, version, licence and sha256 per model in `docs/image-regions.md`. If no model with a fitting licence reaches the recall floor for a class, ship without that class and say so in the PR body; do not lower the floor to make it pass.
   - Test: pytest `tests/test_image_regions_models.py::test_every_model_has_a_recorded_licence_and_hash` (reads the manifest and compares the sha256 of the pinned weights).
+  - 10 Dec 2026 (live-a5): FACE chosen: YuNet `face_detection_yunet_2023mar.onnx` (MIT, OpenCV Zoo, sha256 `8f2383e4…2552fa4`, same bytes on Hugging Face and GitHub) on ONNX Runtime (MIT, added to pyproject and uv.lock with uv 0.10.8). Recorded in `docs/image-regions.md`; `tests/unit/test_image_regions_face.py::test_every_model_has_a_recorded_licence_and_hash` green. Decoder checked on a test photo (faces boxed) and a blank page (none). SIGNATURE and LICENSE_PLATE still to choose.
 - [ ] 1.2 Pin the weights in the image build (`Dockerfile`), with the sha256 checked at build time. Add the runtime to `pyproject.toml` and `uv.lock`.
   - Test: the Docker build fails on a changed hash (a CI step, recorded in the PR body).
 
+  - 10 Dec 2026 (live-a5): FACE weights downloaded in the Dockerfile with `sha256sum -c` (build fails on a changed hash), `IMAGE_REGIONS_MODEL_DIR=/app/models`. The Docker build itself was not run in the lane sandbox.
 ## 2. The evaluation corpus
 
 - [ ] 2.1 Build `tests/fixtures/image-regions/`: synthetic page images (generated letters with drawn signatures, generated or licence-cleared faces, rendered number plates on synthetic cars), a labels file with boxes per image, and a README naming the corpus version and how each image was made. No real personal data.
@@ -18,6 +20,7 @@ D6 and D5. Every test named here fails on `development` today: there is no
 - [ ] 2.2 The evaluation: precision and recall per class at the default confidence, intersection over union 0.5, written to `src/api/image_regions/evaluation.json`.
   - Test: pytest `tests/test_image_regions_evaluation.py::test_every_offered_class_meets_the_recall_floor`.
 
+  - 10 Dec 2026 (live-a5): the gate is in place (`src/api/image_regions/registry.py`: a loaded model is offered only when `evaluation.json` shows recall at or above `IMAGE_REGIONS_RECALL_FLOOR`, default 0.9); the corpus (2.1) and the measured `evaluation.json` are still open, so FACE is loaded but not offered.
 ## 3. The route
 
 - [ ] 3.1 `src/api/routers/image_regions.py` (router included in `src/api/routers/__init__.py`), `src/api/image_regions/detector.py` (load models at start, classes that loaded and met the floor), DTOs in `src/api/dtos.py`. Size and decode checks before any model runs.
