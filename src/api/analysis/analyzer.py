@@ -44,3 +44,17 @@ def text_analyzer(nlp_engine: Optional[str] = None) -> "ModularTextAnalyzer":
     return ModularTextAnalyzer(
         nlp_engine=nlp_engine or analysis_settings.DEFAULT_NLP_ENGINE
     )
+
+
+def pattern_findings(text: str, entity_types: Optional[list[str]] = None) -> list[dict]:
+    """The pattern recognizers' findings in a text, without an NLP engine."""
+    from src.api.analysis.engine import pattern_findings as run
+
+    return run(text, entity_types)
+
+
+def image_text_types() -> tuple[str, ...]:
+    """The pattern types read from text printed inside page images."""
+    from src.api.analysis.engine import IMAGE_TEXT_TYPES
+
+    return IMAGE_TEXT_TYPES

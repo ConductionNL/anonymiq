@@ -10,7 +10,7 @@ import os
 from pathlib import Path
 from typing import Any, Callable, Optional
 
-from src.api.image_regions import face, plate, signature
+from src.api.image_regions import face, plate, signature, text
 from src.api.image_regions.detector import (
     DEFAULT_TIMEOUT_SECONDS,
     ClassModel,
@@ -60,8 +60,13 @@ def build_detector(
     evaluation: dict[str, Any],
     floor: float,
     loaders: Optional[dict] = None,
+    text_loader: Optional[Callable[[], Optional[text.TextModel]]] = None,
 ) -> ImageRegionDetector:
-    """Load every model that is there; offer those that meet the floor."""
+    """Load every model that is there; offer those that meet the floor.
+
+    The OCR text leg (REQ-ITE-001) is one model for several types; each of its
+    types is offered on its own evaluation entry, like an object class.
+    """
     models: list[ClassModel] = []
     records: list[ModelRecord] = []
     for entity_type, (file_name, loader, record) in (loaders or LOADERS).items():
@@ -71,6 +76,16 @@ def build_detector(
         records.append(record)
         if meets_floor(evaluation, entity_type, floor):
             models.append(model)
+    text_model = (text_loader or text.load)()
+    if text_model is not None:
+        records.extend(text.records(text_model.binary))
+        offered = tuple(
+            entity_type
+            for entity_type in text_model.entity_types
+            if meets_floor(evaluation, entity_type, floor)
+        )
+        if offered:
+            models.append(text_model.offering(offered))
     return ImageRegionDetector(models=models, records=records)
 
 

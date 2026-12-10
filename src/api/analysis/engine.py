@@ -202,3 +202,40 @@ def _replace_with_types(text: str, results: list[dict]) -> str:
     for ent in sorted(results, key=lambda x: x["start"], reverse=True):
         text = text[: ent["start"]] + f"<{ent['entity_type']}>" + text[ent["end"] :]
     return text
+
+
+# The pattern types read from text inside page images (text-entities-in-page-images):
+# each has a validated, deterministic pattern; DATE_TIME, CASE_NO and the like are
+# left out because a date or a case number in a photo is not personal data on its own.
+IMAGE_TEXT_TYPES = ("BSN", "EMAIL", "PHONE_NUMBER", "IBAN")
+
+
+def pattern_findings(text: str, entity_types: Optional[List[str]] = None) -> list[dict]:
+    """Run the pattern recognizers alone, without an NLP engine.
+
+    Presidio's pattern recognizers need no NLP artifacts, so this works where the
+    spaCy model is not loaded (the image-region text leg). Overlapping spans of
+    the same type keep the highest score.
+    """
+    wanted = set(entity_types) if entity_types else None
+    results: list[dict] = []
+    for recognizer_class in _RECOGNIZERS:
+        if wanted is not None and recognizer_class.ENTITY not in wanted:
+            continue
+        recognizer = recognizer_class()
+        for result in recognizer.analyze(
+            text=text, entities=[recognizer_class.ENTITY], nlp_artifacts=None
+        ):
+            results.append(_result_dict(text, result))
+    results.sort(key=lambda r: (-r["score"], r["start"]))
+    kept: list[dict] = []
+    for r in results:
+        if any(
+            k["entity_type"] == r["entity_type"]
+            and k["start"] < r["end"]
+            and r["start"] < k["end"]
+            for k in kept
+        ):
+            continue
+        kept.append(r)
+    return sorted(kept, key=lambda r: r["start"])
