@@ -17,6 +17,7 @@ D6 and D5. Every test named here fails on `development` today: there is no
 
 - [ ] 2.1 Build `tests/fixtures/image-regions/`: synthetic page images (generated letters with drawn signatures, generated or licence-cleared faces, rendered number plates on synthetic cars), a labels file with boxes per image, and a README naming the corpus version and how each image was made. No real personal data.
   - Test: pytest `tests/test_image_regions_corpus.py::test_every_image_has_labels_and_no_label_points_outside_its_image`.
+  - 10 Dec 2026 (live-a5, SIGNATURE and LICENSE_PLATE half): corpus version 1 from `scripts/make_image_region_corpus.py` (deterministic): 6 signed letters (one labelled page 2), 5 plates on drawn cars, 3 text-only negatives, `labels.json`, README. `tests/unit/test_image_regions_corpus.py::test_every_image_has_labels_and_no_label_points_outside_its_image` green. Still open: FACE images (generated or licence-cleared; the generator cannot draw faces), so this task stays unticked.
 - [ ] 2.2 The evaluation: precision and recall per class at the default confidence, intersection over union 0.5, written to `src/api/image_regions/evaluation.json`.
   - Test: pytest `tests/test_image_regions_evaluation.py::test_every_offered_class_meets_the_recall_floor`.
 
