@@ -45,8 +45,8 @@ def test_words_on_two_lines_are_not_joined_into_one_value() -> None:
     )
 
 
-def test_tsv_rows_are_read_and_weak_words_dropped() -> None:
-    """Only word rows (level 5) with enough confidence become words."""
+def test_tsv_word_rows_are_read_and_unsure_words_kept() -> None:
+    """Word rows (level 5) become words, also those Tesseract is unsure of."""
     tsv = "\n".join(
         [
             "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext",
@@ -56,7 +56,20 @@ def test_tsv_rows_are_read_and_weak_words_dropped() -> None:
         ]
     )
     words = text.parse_tsv(tsv)
-    assert [(w.text, w.left, w.right, w.bottom) for w in words] == [("BSN", 5, 45, 25)]
+    assert [(w.text, w.left, w.right, w.bottom) for w in words] == [
+        ("BSN", 5, 45, 25),
+        ("~~", 50, 90, 25),
+    ]
+
+
+def test_a_number_split_on_kerning_is_read_as_one() -> None:
+    """Digit groups closer than half a glyph join; a wide gap stays a space."""
+    close = [_word("668486", 10, 10), _word("168", 75, 10)]
+    assert text.join_words(close)[0] == "668486168"
+    apart = [_word("668486", 10, 10), _word("168", 100, 10)]
+    assert text.join_words(apart)[0] == "668486 168"
+    words = [_word("Nr", 10, 10), _word("12", 35, 10)]
+    assert text.join_words(words)[0] == "Nr 12"
 
 
 def test_no_tesseract_loads_nothing() -> None:

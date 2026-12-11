@@ -25,7 +25,9 @@ LANGUAGES = "nld+eng"
 # Tesseract reads small print poorly below about 300 dpi; a page image smaller
 # than this on its long side is scaled up before OCR (boxes stay relative).
 MIN_LONG_SIDE = 2000
-MIN_WORD_CONFIDENCE = 30.0
+# Two digit groups on one line closer than this share of the word height are one
+# number Tesseract split on kerning ("668486" "168" for 668486168).
+DIGIT_GAP_FACTOR = 0.6
 
 
 @dataclass(frozen=True)
@@ -41,7 +43,11 @@ class Word:
 
 
 def parse_tsv(tsv: str) -> list[Word]:
-    """The words of Tesseract's TSV, in its reading order, weak guesses dropped."""
+    """The words of Tesseract's TSV, in its reading order.
+
+    A word Tesseract is unsure of is kept: for redaction a missed digit leaks,
+    while a false finding is only one more box the reviewer can release.
+    """
     words: list[Word] = []
     for row in tsv.splitlines()[1:]:
         cells = row.split("\t")
@@ -49,12 +55,11 @@ def parse_tsv(tsv: str) -> list[Word]:
             continue
         text = cells[11].strip()
         try:
-            confidence = float(cells[10])
             left, top, width, height = (int(cells[i]) for i in range(6, 10))
             line = (int(cells[1]), int(cells[2]), int(cells[3]), int(cells[4]))
         except ValueError:
             continue
-        if not text or confidence < MIN_WORD_CONFIDENCE:
+        if not text:
             continue
         words.append(Word(text, left, top, left + width, top + height, line))
     return words
@@ -65,17 +70,32 @@ def join_words(words: list[Word]) -> tuple[str, list[tuple[int, int]]]:
     parts: list[str] = []
     spans: list[tuple[int, int]] = []
     offset = 0
-    previous: Optional[tuple[int, int, int, int]] = None
+    previous: Optional[Word] = None
     for word in words:
         if previous is not None:
-            separator = " " if word.line == previous else "\n"
+            separator = _separator(previous, word)
             parts.append(separator)
-            offset += 1
+            offset += len(separator)
         spans.append((offset, offset + len(word.text)))
         parts.append(word.text)
         offset += len(word.text)
-        previous = word.line
+        previous = word
     return "".join(parts), spans
+
+
+def _separator(previous: Word, word: Word) -> str:
+    """What goes between two words: a newline between lines, else a space or nothing."""
+    if word.line != previous.line:
+        return "\n"
+    gap = word.left - previous.right
+    height = max(word.bottom - word.top, previous.bottom - previous.top, 1)
+    if (
+        previous.text.isdigit()
+        and word.text.isdigit()
+        and gap < DIGIT_GAP_FACTOR * height
+    ):
+        return ""
+    return " "
 
 
 def regions_of(
