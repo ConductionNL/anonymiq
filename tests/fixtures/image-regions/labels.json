@@ -1,0 +1,830 @@
+{
+  "corpusVersion": "3",
+  "images": {
+    "signed-letter-p2.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 2,
+          "box": {
+            "x": 0.40235,
+            "y": 0.70182,
+            "w": 0.31176,
+            "h": 0.09182
+          }
+        }
+      ]
+    },
+    "signed-letter-01.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.49529,
+            "y": 0.68,
+            "w": 0.25176,
+            "h": 0.09182
+          }
+        }
+      ]
+    },
+    "signed-letter-02.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.24353,
+            "y": 0.76,
+            "w": 0.22235,
+            "h": 0.09182
+          }
+        }
+      ]
+    },
+    "signed-letter-03.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.26471,
+            "y": 0.67364,
+            "w": 0.32,
+            "h": 0.08636
+          }
+        }
+      ]
+    },
+    "signed-letter-04.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.30235,
+            "y": 0.65273,
+            "w": 0.26235,
+            "h": 0.07273
+          }
+        }
+      ]
+    },
+    "signed-letter-05.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.46941,
+            "y": 0.74273,
+            "w": 0.24706,
+            "h": 0.08545
+          }
+        }
+      ]
+    },
+    "signed-letter-06.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.15529,
+            "y": 0.66364,
+            "w": 0.31882,
+            "h": 0.08818
+          }
+        }
+      ]
+    },
+    "signed-letter-07.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.27412,
+            "y": 0.64273,
+            "w": 0.28706,
+            "h": 0.07727
+          }
+        }
+      ]
+    },
+    "signed-letter-08.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.34,
+            "y": 0.67182,
+            "w": 0.28118,
+            "h": 0.08
+          }
+        }
+      ]
+    },
+    "signed-letter-09.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.20588,
+            "y": 0.64273,
+            "w": 0.32471,
+            "h": 0.07636
+          }
+        }
+      ]
+    },
+    "signed-letter-10.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.34235,
+            "y": 0.73727,
+            "w": 0.23176,
+            "h": 0.07
+          }
+        }
+      ]
+    },
+    "signed-letter-11.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.30118,
+            "y": 0.68182,
+            "w": 0.31529,
+            "h": 0.08182
+          }
+        }
+      ]
+    },
+    "signed-letter-12.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.24824,
+            "y": 0.74545,
+            "w": 0.29529,
+            "h": 0.08273
+          }
+        }
+      ]
+    },
+    "signed-letter-13.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.21059,
+            "y": 0.66818,
+            "w": 0.31176,
+            "h": 0.08636
+          }
+        }
+      ]
+    },
+    "signed-letter-14.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.30235,
+            "y": 0.67273,
+            "w": 0.27176,
+            "h": 0.07545
+          }
+        }
+      ]
+    },
+    "signed-letter-15.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.45647,
+            "y": 0.67909,
+            "w": 0.25059,
+            "h": 0.08364
+          }
+        }
+      ]
+    },
+    "signed-letter-16.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.42235,
+            "y": 0.67727,
+            "w": 0.24235,
+            "h": 0.08091
+          }
+        }
+      ]
+    },
+    "signed-letter-17.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.45059,
+            "y": 0.64545,
+            "w": 0.29882,
+            "h": 0.08273
+          }
+        }
+      ]
+    },
+    "signed-letter-18.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.24353,
+            "y": 0.71364,
+            "w": 0.22706,
+            "h": 0.08
+          }
+        }
+      ]
+    },
+    "signed-letter-19.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.20706,
+            "y": 0.63091,
+            "w": 0.22118,
+            "h": 0.09273
+          }
+        }
+      ]
+    },
+    "signed-letter-20.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": [
+        {
+          "entityType": "SIGNATURE",
+          "page": 1,
+          "box": {
+            "x": 0.31059,
+            "y": 0.69364,
+            "w": 0.30471,
+            "h": 0.08364
+          }
+        }
+      ]
+    },
+    "plate-01.png": {
+      "size": [
+        960,
+        640
+      ],
+      "labels": [
+        {
+          "entityType": "LICENSE_PLATE",
+          "page": null,
+          "box": {
+            "x": 0.32188,
+            "y": 0.70156,
+            "w": 0.27187,
+            "h": 0.09844
+          }
+        }
+      ]
+    },
+    "plate-02.png": {
+      "size": [
+        960,
+        640
+      ],
+      "labels": [
+        {
+          "entityType": "LICENSE_PLATE",
+          "page": null,
+          "box": {
+            "x": 0.33854,
+            "y": 0.64375,
+            "w": 0.29167,
+            "h": 0.09844
+          }
+        }
+      ]
+    },
+    "plate-03.png": {
+      "size": [
+        960,
+        640
+      ],
+      "labels": [
+        {
+          "entityType": "LICENSE_PLATE",
+          "page": null,
+          "box": {
+            "x": 0.41979,
+            "y": 0.71719,
+            "w": 0.23438,
+            "h": 0.10156
+          }
+        }
+      ]
+    },
+    "plate-04.png": {
+      "size": [
+        960,
+        640
+      ],
+      "labels": [
+        {
+          "entityType": "LICENSE_PLATE",
+          "page": null,
+          "box": {
+            "x": 0.35521,
+            "y": 0.66563,
+            "w": 0.23958,
+            "h": 0.0875
+          }
+        }
+      ]
+    },
+    "plate-05.png": {
+      "size": [
+        960,
+        640
+      ],
+      "labels": [
+        {
+          "entityType": "LICENSE_PLATE",
+          "page": null,
+          "box": {
+            "x": 0.38229,
+            "y": 0.70937,
+            "w": 0.29271,
+            "h": 0.08281
+          }
+        }
+      ]
+    },
+    "text-only-01.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": []
+    },
+    "text-only-02.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": []
+    },
+    "text-only-03.png": {
+      "size": [
+        850,
+        1100
+      ],
+      "labels": []
+    },
+    "text-photo-01.png": {
+      "size": [
+        1200,
+        800
+      ],
+      "labels": [
+        {
+          "entityType": "EMAIL",
+          "page": null,
+          "box": {
+            "x": 0.15833,
+            "y": 0.285,
+            "w": 0.36083,
+            "h": 0.0475
+          }
+        },
+        {
+          "entityType": "PHONE_NUMBER",
+          "page": null,
+          "box": {
+            "x": 0.20083,
+            "y": 0.45125,
+            "w": 0.18583,
+            "h": 0.03875
+          }
+        }
+      ]
+    },
+    "text-photo-02.png": {
+      "size": [
+        1200,
+        800
+      ],
+      "labels": [
+        {
+          "entityType": "BSN",
+          "page": null,
+          "box": {
+            "x": 0.355,
+            "y": 0.34625,
+            "w": 0.14583,
+            "h": 0.03875
+          }
+        },
+        {
+          "entityType": "IBAN",
+          "page": null,
+          "box": {
+            "x": 0.305,
+            "y": 0.50375,
+            "w": 0.2975,
+            "h": 0.04625
+          }
+        }
+      ]
+    },
+    "text-photo-03.png": {
+      "size": [
+        1200,
+        800
+      ],
+      "labels": [
+        {
+          "entityType": "BSN",
+          "page": null,
+          "box": {
+            "x": 0.33417,
+            "y": 0.31375,
+            "w": 0.14083,
+            "h": 0.03375
+          }
+        },
+        {
+          "entityType": "IBAN",
+          "page": null,
+          "box": {
+            "x": 0.28417,
+            "y": 0.47125,
+            "w": 0.29,
+            "h": 0.03625
+          }
+        }
+      ]
+    },
+    "text-photo-04.png": {
+      "size": [
+        1200,
+        800
+      ],
+      "labels": [
+        {
+          "entityType": "PHONE_NUMBER",
+          "page": null,
+          "box": {
+            "x": 0.19,
+            "y": 0.2675,
+            "w": 0.1725,
+            "h": 0.03875
+          }
+        },
+        {
+          "entityType": "EMAIL",
+          "page": null,
+          "box": {
+            "x": 0.14667,
+            "y": 0.41125,
+            "w": 0.32667,
+            "h": 0.04625
+          }
+        }
+      ]
+    },
+    "text-photo-05.png": {
+      "size": [
+        1200,
+        800
+      ],
+      "labels": [
+        {
+          "entityType": "PHONE_NUMBER",
+          "page": null,
+          "box": {
+            "x": 0.19583,
+            "y": 0.29875,
+            "w": 0.1825,
+            "h": 0.04
+          }
+        },
+        {
+          "entityType": "EMAIL",
+          "page": null,
+          "box": {
+            "x": 0.155,
+            "y": 0.4625,
+            "w": 0.34333,
+            "h": 0.04375
+          }
+        }
+      ]
+    },
+    "text-photo-06.png": {
+      "size": [
+        1200,
+        800
+      ],
+      "labels": [
+        {
+          "entityType": "PHONE_NUMBER",
+          "page": null,
+          "box": {
+            "x": 0.17417,
+            "y": 0.3,
+            "w": 0.15667,
+            "h": 0.03125
+          }
+        },
+        {
+          "entityType": "IBAN",
+          "page": null,
+          "box": {
+            "x": 0.27583,
+            "y": 0.45125,
+            "w": 0.27667,
+            "h": 0.03
+          }
+        }
+      ]
+    },
+    "text-photo-07.png": {
+      "size": [
+        1200,
+        800
+      ],
+      "labels": [
+        {
+          "entityType": "PHONE_NUMBER",
+          "page": null,
+          "box": {
+            "x": 0.1875,
+            "y": 0.325,
+            "w": 0.1725,
+            "h": 0.03625
+          }
+        },
+        {
+          "entityType": "BSN",
+          "page": null,
+          "box": {
+            "x": 0.35833,
+            "y": 0.48875,
+            "w": 0.14917,
+            "h": 0.03625
+          }
+        }
+      ]
+    },
+    "text-photo-08.png": {
+      "size": [
+        1200,
+        800
+      ],
+      "labels": [
+        {
+          "entityType": "PHONE_NUMBER",
+          "page": null,
+          "box": {
+            "x": 0.18083,
+            "y": 0.33,
+            "w": 0.16417,
+            "h": 0.0375
+          }
+        },
+        {
+          "entityType": "IBAN",
+          "page": null,
+          "box": {
+            "x": 0.28333,
+            "y": 0.50125,
+            "w": 0.29167,
+            "h": 0.04375
+          }
+        }
+      ]
+    },
+    "text-photo-09.png": {
+      "size": [
+        1200,
+        800
+      ],
+      "labels": [
+        {
+          "entityType": "BSN",
+          "page": null,
+          "box": {
+            "x": 0.3575,
+            "y": 0.3375,
+            "w": 0.14833,
+            "h": 0.03375
+          }
+        },
+        {
+          "entityType": "IBAN",
+          "page": null,
+          "box": {
+            "x": 0.305,
+            "y": 0.4975,
+            "w": 0.2975,
+            "h": 0.035
+          }
+        }
+      ]
+    },
+    "text-photo-10.png": {
+      "size": [
+        1200,
+        800
+      ],
+      "labels": [
+        {
+          "entityType": "EMAIL",
+          "page": null,
+          "box": {
+            "x": 0.14667,
+            "y": 0.37625,
+            "w": 0.32417,
+            "h": 0.04125
+          }
+        },
+        {
+          "entityType": "BSN",
+          "page": null,
+          "box": {
+            "x": 0.3575,
+            "y": 0.54875,
+            "w": 0.14833,
+            "h": 0.03375
+          }
+        }
+      ]
+    },
+    "text-photo-11.png": {
+      "size": [
+        1200,
+        800
+      ],
+      "labels": [
+        {
+          "entityType": "PHONE_NUMBER",
+          "page": null,
+          "box": {
+            "x": 0.17833,
+            "y": 0.36875,
+            "w": 0.16583,
+            "h": 0.0325
+          }
+        },
+        {
+          "entityType": "EMAIL",
+          "page": null,
+          "box": {
+            "x": 0.14333,
+            "y": 0.505,
+            "w": 0.31083,
+            "h": 0.04625
+          }
+        }
+      ]
+    },
+    "text-photo-12.png": {
+      "size": [
+        1200,
+        800
+      ],
+      "labels": [
+        {
+          "entityType": "EMAIL",
+          "page": null,
+          "box": {
+            "x": 0.1375,
+            "y": 0.3775,
+            "w": 0.235,
+            "h": 0.03375
+          }
+        },
+        {
+          "entityType": "BSN",
+          "page": null,
+          "box": {
+            "x": 0.32083,
+            "y": 0.53375,
+            "w": 0.1275,
+            "h": 0.02875
+          }
+        }
+      ]
+    }
+  }
+}

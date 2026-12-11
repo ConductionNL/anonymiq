@@ -1,0 +1,56 @@
+{
+  "classes": {
+    "BSN": {
+      "falsePositives": 0,
+      "labelled": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "truePositives": 6
+    },
+    "EMAIL": {
+      "falsePositives": 0,
+      "labelled": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "truePositives": 6
+    },
+    "FACE": {
+      "falsePositives": 0,
+      "labelled": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "truePositives": 0
+    },
+    "IBAN": {
+      "falsePositives": 0,
+      "labelled": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "truePositives": 5
+    },
+    "LICENSE_PLATE": {
+      "falsePositives": 1,
+      "labelled": 5,
+      "precision": 0.5,
+      "recall": 0.2,
+      "truePositives": 1
+    },
+    "PHONE_NUMBER": {
+      "falsePositives": 0,
+      "labelled": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "truePositives": 7
+    },
+    "SIGNATURE": {
+      "falsePositives": 0,
+      "labelled": 21,
+      "precision": 1.0,
+      "recall": 1.0,
+      "truePositives": 21
+    }
+  },
+  "corpusVersion": "3",
+  "iou": 0.5,
+  "measuredAt": "2026-12-11T00:04:39Z"
+}
