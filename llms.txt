@@ -20,6 +20,7 @@ The API serves its OpenAPI schema at runtime on `/api/v1/openapi.json` (Swagger 
 - [openspec/specs/text-analysis/spec.md](openspec/specs/text-analysis/spec.md): the analyze and anonymize text routes and the pattern recognisers
 - [openspec/specs/document-anonymisation/spec.md](openspec/specs/document-anonymisation/spec.md): PDF upload, redaction with encrypted records, download and restore
 - [openspec/specs/api-access/spec.md](openspec/specs/api-access/spec.md): HTTP Basic authentication, the health route and CORS
+- [openspec/specs/image-regions/spec.md](openspec/specs/image-regions/spec.md): objects and printed text found in a page image, answered as regions
 - [openspec/changes/object-detection-in-page-images/proposal.md](openspec/changes/object-detection-in-page-images/proposal.md): open change for an image object detector
 - [openspec/config.yaml](openspec/config.yaml): OpenSpec schema and rules for proposals, specs and tasks
 
