@@ -67,10 +67,7 @@ def evaluate_types(
                     key=lambda box: box_iou(box, _region_box(region)),
                     default=None,
                 )
-                if (
-                    best is not None
-                    and box_iou(best, _region_box(region)) >= IOU_MATCH
-                ):
+                if best is not None and box_iou(best, _region_box(region)) >= IOU_MATCH:
                     unmatched.remove(best)
                     count["tp"] += 1
                 else:

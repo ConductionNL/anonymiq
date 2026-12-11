@@ -6,6 +6,13 @@ RUN apt-get update \
     && apt-get upgrade -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
+# OCR for text printed inside page images (text-entities-in-page-images):
+# Tesseract (Apache-2.0) with the Dutch and English models, run as a binary.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+       tesseract-ocr tesseract-ocr-nld tesseract-ocr-eng \
+    && rm -rf /var/lib/apt/lists/*
+
 # use the latest version of uv from the official repository
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 

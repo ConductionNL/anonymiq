@@ -11,12 +11,15 @@
 
 ## 2. Corpus and evaluation
 
-- [ ] 2.1 Corpus version 3: generated page images with printed fictitious BSN, e-mail and phone values (one embedded as a photo on a page, one rotated a few degrees), labels per value; README updated.
+- [x] 2.1 Corpus version 3: generated page images with printed fictitious BSN, e-mail and phone values (one embedded as a photo on a page, one rotated a few degrees), labels per value; README updated.
   - Test: `tests/unit/test_image_regions_corpus.py::test_every_image_has_labels_and_no_label_points_outside_its_image`.
-- [ ] 2.2 Measure the text classes with `scripts/evaluate_image_regions.py`; `evaluation.json` updated.
+- [x] 2.2 Measure the text classes with `scripts/evaluate_image_regions.py`; `evaluation.json` updated.
   - Test: `tests/unit/test_image_regions_evaluation.py::test_every_offered_class_meets_the_recall_floor`.
+
+  - 11 Dec 2026 (live-a5): corpus v3 = v2 byte-identical plus 12 photographed forms with two fictitious values each (BSN 6, EMAIL 6, PHONE_NUMBER 7, IBAN 5 labels). Measured with every pinned model and Tesseract 5.3.4: SIGNATURE 21/21 0 false (unchanged), LICENSE_PLATE 0.2 (not offered), FACE no images, BSN/EMAIL/PHONE_NUMBER/IBAN recall 1.0 precision 1.0. First run BSN 0.83: Tesseract split 668486168 into '668486' (conf 27, dropped by a confidence cut) and '168'; fixed by keeping unsure words and joining kerning-split digit groups (`::test_a_number_split_on_kerning_is_read_as_one`), floor not lowered. Unit 297 passed with the model dir set, 296 + 1 skipped without; coverage 91.7%; ruff and mypy clean.
 
 ## 3. Image and docs
 
-- [ ] 3.1 Dockerfile installs `tesseract-ocr`, `tesseract-ocr-nld`, `tesseract-ocr-eng`; `docs/image-regions.md` and `about` name the OCR engine and its version.
+- [x] 3.1 Dockerfile installs `tesseract-ocr`, `tesseract-ocr-nld`, `tesseract-ocr-eng`; `docs/image-regions.md` and `about` name the OCR engine and its version.
+  - 11 Dec 2026 (live-a5): Dockerfile installs tesseract-ocr, -nld, -eng from Debian bookworm; `docs/image-regions.md` 'Text printed in an image' and the v3 table; `about` lists Tesseract per text type (licence Apache-2.0, version from `tesseract --version`). The image build itself was not run (no Docker daemon in the lane sandbox).
 - [ ] 3.2 Live: OpenRegister main + filinq development + anonymiq as external OpenAnonymiser: a born-digital PDF with a photo holding a printed BSN gives a `BSN` region with origin image on that page, and the anonymised copy burns it (filinq image-redaction 3.1).

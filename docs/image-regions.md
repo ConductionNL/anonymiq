@@ -38,18 +38,45 @@ post-processing follow its `preprocessor_config.json`: 640 x 640 bilinear,
 ImageNet mean and std, sigmoid score, threshold 0.5, then the same
 non-maximum suppression as FACE.
 
+## Text printed in an image (OCR text leg)
+
+The detector also reads text printed inside the image (text-entities-in-page-images,
+REQ-ITE-001): a BSN on a photographed letter, an e-mail address in a screenshot.
+Tesseract (Apache-2.0, the Debian `tesseract-ocr` package with `nld` and `eng`)
+runs as a binary on the image piped in memory and answers its words with boxes;
+an image under 2000 px on its long side is scaled up first. anonymiq's own
+pattern recognizers (BSN, EMAIL, PHONE_NUMBER, IBAN; no NLP engine) run over the
+words joined in reading order, and each finding is one region whose box is the
+union of the words it covers. Words Tesseract is unsure of are kept (a missed
+digit leaks, a false box is only released by the reviewer), and two digit groups
+on one line closer than 0.6 of the word height are read as one number, because
+Tesseract splits numbers on kerning. Without the binary the leg is not loaded and
+none of its types is offered. Each type is offered on its own evaluation entry,
+like an object class. Names and places (PERSON, LOCATION) are not read from
+images: that needs the NER engine on OCR text and its own measurement.
+
 ## Evaluation
 
 `scripts/evaluate_image_regions.py` runs every model that loads with its pinned
 hash over the corpus and writes `src/api/image_regions/evaluation.json`.
-Measured 10 Dec 2026 on corpus version 2 (CPU, about 0.5 s per page for
-SIGNATURE):
+Measured 11 Dec 2026 on corpus version 3 (CPU, about 0.5 s per page for
+SIGNATURE, about 4 s per page for the OCR text leg with Tesseract 5.3.4):
 
 | class | labelled | found right | false | recall | precision | offered |
 |---|---|---|---|---|---|---|
 | SIGNATURE | 21 | 21 | 0 | 1.0 | 1.0 | yes |
 | FACE | 0 | 0 | 0 | - | - | no: no face images in the corpus yet |
 | LICENSE_PLATE | 5 | 1 | 1 | 0.2 | 0.5 | no: below the 0.9 floor |
+| BSN | 6 | 6 | 0 | 1.0 | 1.0 | yes, where tesseract is installed |
+| EMAIL | 6 | 6 | 0 | 1.0 | 1.0 | yes, where tesseract is installed |
+| PHONE_NUMBER | 7 | 7 | 0 | 1.0 | 1.0 | yes, where tesseract is installed |
+| IBAN | 5 | 5 | 0 | 1.0 | 1.0 | yes, where tesseract is installed |
+
+Version 3 adds twelve photographed forms (tinted, speckled, rotated up to 2
+degrees, softened) each printing two fictitious values; the text types are
+measured over the whole corpus, so the letters, plates and blank pages count as
+negatives too. Before the kerning join, Tesseract read one BSN as `668486`
+`168` and BSN recall was 0.83; the floor was not lowered.
 
 What this does and does not show: the corpus is synthetic. Its signatures are
 generated cursive loops on a typed letter, which is an easier page than a
