@@ -33,37 +33,50 @@ def _region_box(region: Region) -> dict[str, float]:
     return {"x": region.x, "y": region.y, "w": region.w, "h": region.h}
 
 
-def evaluate(
+def _types_of(model: ClassModel) -> tuple[str, ...]:
+    """The classes a model answers: its ``entity_types``, or its one ``entity_type``."""
+    return tuple(getattr(model, "entity_types", ())) or (model.entity_type,)
+
+
+def evaluate_types(
     model: ClassModel, corpus_dir: Path, labels: dict[str, Any]
-) -> dict[str, Any]:
-    """Precision and recall of one class model over the whole corpus."""
-    entity_type = model.entity_type
-    true_pos = false_pos = labelled = 0
+) -> dict[str, dict[str, Any]]:
+    """Precision and recall per class of one model over the whole corpus.
+
+    The model runs once per image; a multi-class model (the OCR text leg) is
+    measured for each of its classes from the same run.
+    """
+    types = _types_of(model)
+    counts = {t: {"tp": 0, "fp": 0, "labelled": 0} for t in types}
     for name, entry in sorted(labels["images"].items()):
-        wanted = [
-            label["box"]
-            for label in entry["labels"]
-            if label["entityType"] == entity_type
-        ]
-        labelled += len(wanted)
         with Image.open(corpus_dir / name) as image:
-            found = [
-                r
-                for r in model.detect(image.convert("RGB"))
-                if r.entity_type == entity_type
+            regions = model.detect(image.convert("RGB"))
+        for entity_type in types:
+            wanted = [
+                label["box"]
+                for label in entry["labels"]
+                if label["entityType"] == entity_type
             ]
-        unmatched = list(wanted)
-        for region in sorted(found, key=lambda r: r.confidence, reverse=True):
-            best = max(
-                unmatched,
-                key=lambda box: box_iou(box, _region_box(region)),
-                default=None,
-            )
-            if best is not None and box_iou(best, _region_box(region)) >= IOU_MATCH:
-                unmatched.remove(best)
-                true_pos += 1
-            else:
-                false_pos += 1
+            count = counts[entity_type]
+            count["labelled"] += len(wanted)
+            found = [r for r in regions if r.entity_type == entity_type]
+            unmatched = list(wanted)
+            for region in sorted(found, key=lambda r: r.confidence, reverse=True):
+                best = max(
+                    unmatched,
+                    key=lambda box: box_iou(box, _region_box(region)),
+                    default=None,
+                )
+                if best is not None and box_iou(best, _region_box(region)) >= IOU_MATCH:
+                    unmatched.remove(best)
+                    count["tp"] += 1
+                else:
+                    count["fp"] += 1
+    return {t: _result(c["tp"], c["fp"], c["labelled"]) for t, c in counts.items()}
+
+
+def _result(true_pos: int, false_pos: int, labelled: int) -> dict[str, Any]:
+    """The evaluation entry of one class."""
     recall = true_pos / labelled if labelled else 0.0
     found_total = true_pos + false_pos
     precision = true_pos / found_total if found_total else 0.0
@@ -76,17 +89,25 @@ def evaluate(
     }
 
 
+def evaluate(
+    model: ClassModel, corpus_dir: Path, labels: dict[str, Any]
+) -> dict[str, Any]:
+    """Precision and recall of one class model over the whole corpus."""
+    return evaluate_types(model, corpus_dir, labels)[model.entity_type]
+
+
 def evaluate_all(
     models: list[ClassModel], corpus_dir: Path, labels: dict[str, Any]
 ) -> dict[str, Any]:
     """The evaluation document for every given model."""
+    classes: dict[str, Any] = {}
+    for model in models:
+        classes.update(evaluate_types(model, corpus_dir, labels))
     return {
         "corpusVersion": labels.get("corpusVersion"),
         "iou": IOU_MATCH,
         "measuredAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "classes": {
-            model.entity_type: evaluate(model, corpus_dir, labels) for model in models
-        },
+        "classes": classes,
     }
 
 

@@ -1,7 +1,9 @@
 """Generate the synthetic image-region corpus (object-detection-in-page-images 2.1).
 
 Deterministic (fixed seeds): letters with a drawn signature, number plates on a
-drawn car, and blank or text-only pages as negatives. No real personal data:
+drawn car, photographed text pages with printed fictitious values (BSN, e-mail,
+phone, IBAN: text-entities-in-page-images), and blank or text-only pages as
+negatives. No real personal data:
 the text is placeholder Dutch filler sentences, the signatures are generated
 cursive loops (trochoids with a slant, a capital loop and an underline
 flourish, not anyone's hand), the plates carry made-up registrations. Run from the repository root:
@@ -16,10 +18,10 @@ import math
 import random
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 OUT = Path("tests/fixtures/image-regions")
-CORPUS_VERSION = "2"
+CORPUS_VERSION = "3"
 SIGNED_LETTERS = 20
 FILLER = (
     "Hierbij ontvangt u het besluit op uw verzoek van vorige maand.",
@@ -137,6 +139,81 @@ def negative(seed: int) -> tuple[Image.Image, list[dict]]:
     return image, []
 
 
+TEXT_PHOTOS = 12
+LABEL_LINES = {
+    "BSN": "Burgerservicenummer: {}",
+    "EMAIL": "E-mail: {}",
+    "PHONE_NUMBER": "Telefoon: {}",
+    "IBAN": "Rekeningnummer: {}",
+}
+
+
+def fictitious_bsn(rng: random.Random) -> str:
+    """Nine digits that pass the eleven test; drawn at random, no one's number."""
+    while True:
+        digits = [rng.randint(1, 9)] + [rng.randint(0, 9) for _ in range(7)]
+        total = sum((9 - i) * d for i, d in enumerate(digits))
+        last = total % 11
+        if last <= 9:
+            return "".join(map(str, digits + [last]))
+
+
+def fictitious_iban(rng: random.Random) -> str:
+    """A Dutch IBAN with valid check digits on a random account number."""
+    bank = rng.choice(("ABNA", "INGB", "RABO", "TRIO"))
+    account = f"{rng.randint(0, 9_999_999_999):010d}"
+    digits = "".join(str(int(c, 36)) for c in bank + account + "NL00")
+    return f"NL{98 - int(digits) % 97:02d}{bank}{account}"
+
+
+def fictitious_value(entity_type: str, rng: random.Random) -> str:
+    """A made-up value of the type."""
+    if entity_type == "BSN":
+        return fictitious_bsn(rng)
+    if entity_type == "EMAIL":
+        name = rng.choice(("j.devries", "s.bakker", "info", "a.jansen", "m.smit"))
+        return f"{name}{rng.randint(1, 99)}@voorbeeld.nl"
+    if entity_type == "PHONE_NUMBER":
+        return f"06-{rng.randint(10_000_000, 99_999_999)}"
+    return fictitious_iban(rng)
+
+
+def text_photo(seed: int) -> tuple[Image.Image, list[dict]]:
+    """A photographed form: tinted, noisy, slightly rotated and soft, with two printed values."""
+    rng = random.Random(seed)
+    size = (1200, 800)
+    tint = (rng.randint(215, 240), rng.randint(208, 232), rng.randint(190, 220))
+    image = Image.new("RGB", size, tint)
+    draw = ImageDraw.Draw(image)
+    for _ in range(4000):
+        x, y = rng.randrange(size[0]), rng.randrange(size[1])
+        shade = rng.randint(-25, 10)
+        draw.point((x, y), fill=tuple(max(0, min(255, c + shade)) for c in tint))
+    font = ImageFont.load_default(size=rng.randint(30, 38))
+    types = rng.sample(list(LABEL_LINES), 2)
+    masks = []
+    y = rng.randint(90, 160)
+    draw.text((70, y), rng.choice(FILLER), fill=(35, 35, 35), font=font)
+    for entity_type in types:
+        y += rng.randint(110, 150)
+        value = fictitious_value(entity_type, rng)
+        prefix = LABEL_LINES[entity_type].format("")
+        draw.text((70, y), prefix + value, fill=(25, 25, 30), font=font)
+        mask = Image.new("L", size, 0)
+        start = 70 + draw.textlength(prefix, font=font)
+        ImageDraw.Draw(mask).text((start, y), value, fill=255, font=font)
+        masks.append((entity_type, mask))
+    angle = rng.uniform(-2.0, 2.0)
+    image = image.rotate(angle, resample=Image.Resampling.BICUBIC, fillcolor=tint)
+    image = image.filter(ImageFilter.GaussianBlur(0.6))
+    labels = []
+    for entity_type, mask in masks:
+        box = mask.rotate(angle, resample=Image.Resampling.BICUBIC).getbbox()
+        if box is not None:
+            labels.append(_label(entity_type, box, size, None))
+    return image, labels
+
+
 def _label(
     entity_type: str,
     box: tuple[int, int, int, int],
@@ -169,6 +246,8 @@ def main() -> None:
         items[f"plate-{n:02d}.png"] = plate(200 + n)
     for n in range(1, 4):
         items[f"text-only-{n:02d}.png"] = negative(300 + n)
+    for n in range(1, TEXT_PHOTOS + 1):
+        items[f"text-photo-{n:02d}.png"] = text_photo(400 + n)
     labels = {}
     for name, (image, image_labels) in items.items():
         image.convert("L" if name.startswith(("signed", "text")) else "RGB").save(

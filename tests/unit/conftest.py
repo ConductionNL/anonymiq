@@ -30,3 +30,21 @@ VALID_AUTH = ("unit-user", "unit-secret")
 def client() -> TestClient:
     """Return a TestClient on the real app, with the real middleware stack."""
     return TestClient(app)
+
+
+@pytest.fixture(autouse=True)
+def _no_host_tesseract(request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Build detectors as CI does, without the host's ``tesseract``.
+
+    A test that needs the binary is marked ``needs_tesseract`` and skips where it is absent.
+    """
+    if request.node.get_closest_marker("needs_tesseract") is not None:
+        return
+    from src.api.image_regions import text
+
+    monkeypatch.setattr(text, "load", lambda which=None: None)
+
+
+def pytest_configure(config: pytest.Config) -> None:
+    """Register the marker for tests that run the real Tesseract."""
+    config.addinivalue_line("markers", "needs_tesseract: runs the tesseract binary")

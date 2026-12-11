@@ -81,7 +81,13 @@ class ImageRegionDetector:
     def classes(self) -> list[str]:
         """The classes offered: those with a loaded model, in a fixed order."""
         loaded = {model.entity_type for model in self.models}
-        return [name for name in KNOWN_CLASSES if name in loaded]
+        offered = [name for name in KNOWN_CLASSES if name in loaded]
+        # A multi-class model (the OCR text leg) offers each of its entity_types.
+        for model in self.models:
+            for name in getattr(model, "entity_types", ()):
+                if name not in offered:
+                    offered.append(name)
+        return offered
 
     def detect(self, image: Image.Image) -> list[Region]:
         """Run every loaded model on the image, within the timeout.

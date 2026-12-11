@@ -7,7 +7,7 @@ from PIL import Image
 
 ROOT = Path(__file__).parents[1] / "fixtures" / "image-regions"
 LABELS = json.loads((ROOT / "labels.json").read_text())
-CLASSES = {"SIGNATURE", "FACE", "LICENSE_PLATE"}
+CLASSES = {"SIGNATURE", "FACE", "LICENSE_PLATE", "BSN", "EMAIL", "PHONE_NUMBER", "IBAN"}
 
 
 def test_every_image_has_labels_and_no_label_points_outside_its_image() -> None:
